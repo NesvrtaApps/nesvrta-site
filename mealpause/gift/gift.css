@@ -130,6 +130,10 @@ body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'In
 }
 .steps p { margin: 0; padding-top: 2px; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
 
+/* One line for a person whom Apple stops on the way (legal, 25 December 2026). In the steps' own type, not the small print's.
+   The design team has not drawn it: the space above it is the one between the heading and the first step. */
+.after-steps { margin: 14px 0 0; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+
 /* ---------- a device that is not an iPhone: this takes the place of the button and the three steps ---------- */
 .elsewhere {
   display: flex; flex-direction: column; align-items: center;

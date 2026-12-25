@@ -59,9 +59,10 @@ function build(document, gift, { iPhone, code, qrPath }) {
   if (iPhone) {
     parts.push(
       link(REDEEM + gift.code, 'button', WORDS.button),
-      el('p', 'hint', WORDS.hint),
+      el('p', 'hint', `${WORDS.hint} ${WORDS.free}`),
       el('h2', 'steps-heading', WORDS.stepsHeading),
       el('ol', 'steps', ...WORDS.steps.map((step) => el('li', '', el('p', '', step)))),
+      el('p', 'after-steps', WORDS.afterSteps),
     );
   } else {
     const elsewhere = el('section', code ? 'elsewhere' : 'elsewhere has-no-code', el('h2', 'elsewhere-heading', WORDS.elsewhereHeading), el('p', 'elsewhere-text', code ? WORDS.elsewhereWithCode : WORDS.elsewhereNoCode));

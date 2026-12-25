@@ -1,11 +1,11 @@
 // Made by scripts/gift/make-words.mjs (repository mealpause) from the writing team's sheet
-// MealPause-gift-page-words-v2.5.xlsx. Do not edit: change the sheet and make it again.
+// MealPause-gift-page-words-v2.6.xlsx. Do not edit: change the sheet and make it again.
 // {name} is the first name; [date] and the bracketed addresses are filled in by page.js.
 export const WORDS = {
   "steps": [
     "Tap the button on your iPhone.",
     "Apple shows the gift. Confirm it there.",
-    "Download MealPause, or open it if you have it. Plus is already yours."
+    "Open MealPause when it has installed. Plus is already yours."
   ],
   "smallPrint": [
     "Use this gift by [date]. The link works once, so please keep it to yourself.",
@@ -32,7 +32,9 @@ export const WORDS = {
   "sentence": "A calm fasting timer for iPhone and Apple Watch. Yours to keep, with nothing to renew.",
   "button": "Open your gift in the App Store",
   "hint": "It opens the App Store on this iPhone.",
+  "free": "The gift is free.",
   "stepsHeading": "Three steps",
+  "afterSteps": "If Apple asks you to finish something first, tap the button again afterwards and confirm the gift.",
   "elsewhereHeading": "This gift is for an iPhone.",
   "elsewhereWithCode": "Open this link on your iPhone, or point its camera at the code below, and go on from there.",
   "elsewhereNoCode": "Open this link on your iPhone and go on from there. There is nothing to do here.",
