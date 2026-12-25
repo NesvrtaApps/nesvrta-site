@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- For the owner alone: the camera code in his gift window opens this page on his own iPhone, and he sends the message from there. It is not the gift page. -->
+<!-- Nothing here is loaded from another host, and nothing is sent or stored. What follows "#" in the address never reaches a server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<title>MealPause, for the sender</title>
+<meta name="robots" content="noindex">
+<!-- First, and before anything is drawn: with script, the text below stays hidden until the check has failed. -->
+<script src="start.js"></script>
+<link rel="icon" type="image/png" sizes="180x180" href="../../icon-180.png">
+<link rel="stylesheet" href="../gift.css">
+<link rel="stylesheet" href="send.css">
+</head>
+<body>
+<!-- A link that does not pass the check, or a browser that runs no script. -->
+<main class="gift">
+  <div class="flap"></div>
+  <div class="gift-column">
+    <header>
+      <div class="wordmark" role="img" aria-label="MealPause"><span class="wordmark-text">Meal<span class="wordmark-pause">Pause</span></span></div>
+      <div class="seal"><img src="../../icon.png" width="56" height="56" alt="MealPause app icon"></div>
+    </header>
+    <h1 class="failed-heading">This page couldn’t open a gift from this link.</h1>
+  </div>
+</main>
+</body>
+</html>
