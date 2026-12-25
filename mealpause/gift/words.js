@@ -1,5 +1,5 @@
 // Made by scripts/gift/make-words.mjs (repository mealpause) from the writing team's sheet
-// MealPause-gift-page-words-v2.6.xlsx. Do not edit: change the sheet and make it again.
+// MealPause-gift-page-words-v2.7.xlsx. Do not edit: change the sheet and make it again.
 // {name} is the first name; [date] and the bracketed addresses are filled in by page.js.
 export const WORDS = {
   "steps": [
