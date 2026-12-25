@@ -51,8 +51,7 @@ function build(document, gift, { iPhone, code, qrPath }) {
   const [first, second] = gift.name ? WORDS.greeting.withName : WORDS.greeting.noName;
   const greeting = el('h1', 'greeting', el('span', gift.name ? 'greeting-name' : '', first.replace('{name}', () => gift.name)), ' ', el('span', '', second));
 
-  const dot = WORDS.signature.indexOf(' · ');
-  const signature = (tag, className) => el(tag, className, el('strong', '', WORDS.signature.slice(0, dot)), el('span', 'signature-role', WORDS.signature.slice(dot)));
+  const signature = (tag, className) => el(tag, className, el('strong', '', WORDS.signature));
   const note = gift.note ? el('blockquote', 'note', el('p', 'note-text', gift.note), signature('footer', 'signature')) : signature('p', 'signature is-alone');
 
   const parts = [greeting, note, el('h2', 'gift-line', WORDS.giftLine), el('p', 'gift-sentence', WORDS.sentence)];

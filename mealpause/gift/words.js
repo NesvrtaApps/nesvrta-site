@@ -27,7 +27,7 @@ export const WORDS = {
       "this is for you."
     ]
   },
-  "signature": "Darko · who makes MealPause",
+  "signature": "From Darko",
   "giftLine": "MealPause Plus, for life.",
   "sentence": "A calm fasting timer for iPhone and Apple Watch. Yours to keep, with nothing to renew.",
   "button": "Open your gift in the App Store",
