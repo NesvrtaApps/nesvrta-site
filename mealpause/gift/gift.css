@@ -1,0 +1,175 @@
+/* MealPause Plus Lifetime: the gift page.
+   One stylesheet for every state of the page: the gift, a device that is not an iPhone, and a link that does not pass the check.
+   Light and dark follow the reader's system. A phone is the default; the wider layout starts at 700 px.
+   Every word on the page is set in Inter, served from the same host as the page.
+   Font sizes are in rem, so the browser's text-size setting scales them. Layout lengths are in px. */
+
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('fonts/Inter-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('fonts/Inter-SemiBold.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('fonts/Inter-Bold.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('fonts/Inter-ExtraBold.woff2') format('woff2'); font-display: swap; }
+
+/* ---------- colours: MealPause's own tokens ---------- */
+:root {
+  color-scheme: light dark;
+  --ground: #F3EEE9;        /* off-white */
+  --ink: #17324D;
+  --muted: #5B6B7A;         /* 4.76 : 1 on the ground, 5.48 : 1 on white. Not used on the flap */
+  --surface: #FFFFFF;       /* the note, the step numbers, the card for a device that is not an iPhone */
+  --flap: #F2DCD5;          /* the arc's colour */
+  --coral: #EE6B5C;
+  --button-ground: #17324D;
+  --button-ink: #FFFFFF;
+  --code-tile: #FFFFFF;     /* always white, in light and in dark */
+  --shadow-surface: 0 10px 30px rgba(23, 50, 77, 0.10);
+  --shadow-seal: 0 6px 18px rgba(16, 31, 48, 0.18);
+  --shadow-flap: 0 6px 22px rgba(23, 50, 77, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #101F30;
+    --ink: #EAF1F8;
+    --muted: #8DA2B8;       /* 6.34 : 1 on the ground, 5.62 : 1 on the surface */
+    --surface: #17293D;
+    --flap: #17293D;
+    --button-ground: #EE6B5C;
+    --button-ink: #101F30;  /* 5.47 : 1 on coral */
+    --shadow-surface: none;
+    --shadow-seal: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --shadow-flap: 0 6px 22px rgba(0, 0, 0, 0.28);
+  }
+}
+/* The same dark values, forced. The example files whose names end in -dark.html use this, so the dark stills can be compared
+   without changing the system setting. The real page does not need it. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #101F30;
+  --ink: #EAF1F8;
+  --muted: #8DA2B8;
+  --surface: #17293D;
+  --flap: #17293D;
+  --button-ground: #EE6B5C;
+  --button-ink: #101F30;
+  --shadow-surface: none;
+  --shadow-seal: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-flap: 0 6px 22px rgba(0, 0, 0, 0.28);
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* ---------- the page ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.4; }
+
+.gift {
+  --tip: 130px;             /* how far down the flap ends, at the centre */
+  --top-space: 30px;        /* above the name */
+  --flap-width: 184.6154%;  /* at 390 px wide this is a circle of radius 360 px */
+  --flap-height: 720px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--ground);
+}
+.gift-column { position: relative; width: calc(100% - 48px); max-width: 440px; margin: 0 auto; padding: var(--top-space) 0 40px; }
+
+/* The envelope's top: the arc turned over is the flap, the app icon is the seal. It is the same in every state,
+   and it is all the page shows while the link is being checked. */
+.flap {
+  position: absolute;
+  left: calc(50% - var(--flap-width) / 2);
+  top: calc(var(--tip) - var(--flap-height));
+  width: var(--flap-width);
+  height: var(--flap-height);
+  border-radius: 50%;
+  background: var(--flap);
+  box-shadow: var(--shadow-flap);
+}
+.wordmark { height: 1.25rem; text-align: center; }
+.wordmark-text { font-weight: 800; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); }
+.wordmark-pause { color: var(--coral); }
+.seal { display: flex; justify-content: center; margin-top: calc(var(--tip) - var(--top-space) - 1.25rem - 28px); }  /* the seal's centre sits on the flap's tip */
+.seal img { display: block; flex: none; width: 56px; height: 56px; border-radius: 12.5px; box-shadow: var(--shadow-seal); }
+
+/* ---------- the gift ---------- */
+.greeting { margin: 18px 0 0; text-align: center; font-weight: 700; font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.4px; text-wrap: balance; }
+.greeting span { display: block; }
+.greeting-name { overflow-wrap: anywhere; }
+.greeting-name.is-long { font-size: 2.125rem; }      /* a name that does not fit on one line at 2.5rem */
+.greeting-name.is-longer { font-size: 1.75rem; }     /* one that does not fit at 2.125rem; at this size it may wrap */
+
+.note { margin: 20px 0 0; padding: 18px 20px 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-surface); }
+.note-text { margin: 0; font-size: 1.09375rem; line-height: 1.5; text-wrap: pretty; overflow-wrap: anywhere; }
+.signature { margin: 14px 0 0; font-size: 1rem; line-height: 1.4; }
+.signature strong { font-weight: 600; }
+.signature-role { color: var(--muted); }
+.signature.is-alone { text-align: center; }           /* no note: the signature stands alone under the greeting */
+
+.gift-line { margin: 24px 0 0; text-align: center; font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.015em; }
+.signature.is-alone + .gift-line { margin-top: 28px; }
+.gift-sentence { margin: 6px 0 0; text-align: center; font-size: 1rem; line-height: 1.45; color: var(--muted); text-wrap: balance; }
+
+/* The one button. It leads only to Apple's redemption address, which the page builds itself. */
+.button {
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-height: 56px; margin: 18px 0 0; padding: 14px 18px;
+  border-radius: 16px; background: var(--button-ground); color: var(--button-ink);
+  text-align: center; text-decoration: none; font-weight: 600; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.005em;
+}
+.button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.hint { margin: 10px 0 0; text-align: center; font-size: 0.875rem; line-height: 1.45; color: var(--muted); text-wrap: balance; }
+
+.steps-heading { margin: 36px 0 0; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+.steps { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { display: flex; align-items: flex-start; gap: 14px; counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: min(1.75rem, 42px); height: min(1.75rem, 42px); border-radius: 50%;
+  background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.875rem;
+}
+.steps p { margin: 0; padding-top: 2px; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- a device that is not an iPhone: this takes the place of the button and the three steps ---------- */
+.elsewhere {
+  display: flex; flex-direction: column; align-items: center;
+  margin: 22px 0 0; padding: 22px; border-radius: 22px;
+  background: var(--surface); box-shadow: var(--shadow-surface); text-align: center;
+}
+.elsewhere.has-no-code { padding-bottom: 20px; }
+.elsewhere-heading { margin: 0; font-weight: 600; font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.01em; }
+.elsewhere-text { margin: 10px 0 0; font-size: 1rem; line-height: 1.45; text-wrap: balance; }
+/* The camera code. The white margin round it is more than four of its squares; keep it white in dark as well. */
+.code-tile { box-sizing: border-box; max-width: 100%; margin: 18px 0 0; padding: 18px; border-radius: 18px; background: var(--code-tile); }
+.code { width: 262px; max-width: 100%; aspect-ratio: 1 / 1; line-height: 0; }
+.code svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- a link that does not pass the check: no name, note, signature, gift line, button or steps ---------- */
+.failed-heading { margin: 22px 0 0; text-align: center; font-weight: 700; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.failed-text { margin: 12px 0 0; text-align: center; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+
+/* While the link is being checked, the page is the envelope's top alone (start.js sets and page.js removes the class). */
+.is-checking .failed-heading, .is-checking .failed-text, .is-checking .small-print { display: none; }
+
+/* ---------- small print ---------- */
+.small-print { margin: 34px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; text-wrap: pretty; }
+.small-print.is-failed { margin-top: 36px; }
+.small-print p { margin: 0; }
+.small-print p + p { margin-top: 9px; }
+
+/* Plain links: the colour of the words round them, with an underline. No button, no badge.
+   The stills show the addresses as plain text; the underline is the one thing here that the stills do not have. */
+.gift a:not(.button) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.gift a:not(.button):focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- a computer, and anything 700 px wide or more ---------- */
+@media (min-width: 700px) {
+  .gift {
+    --tip: 190px;
+    --top-space: 52px;
+    --flap-width: 234.375%;   /* at 1280 px wide this is a circle of radius 1500 px */
+    --flap-height: 3000px;
+  }
+  .code-tile { padding: 22px; }
+  .code { width: 300px; }
+}

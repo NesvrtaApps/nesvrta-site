@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Nothing here is loaded from another host, and nothing is sent or stored. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- An iPhone makes links of dates, numbers and addresses it finds in a text. In the owner's note it must not. -->
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<!-- The browser tab's title is the same in every state. The page's script changes neither it nor the preview tags. -->
+<title>MealPause</title>
+<!-- Search engines are told not to list the page. -->
+<meta name="robots" content="noindex">
+<!-- What a chat shows for the link: the same for everyone. -->
+<meta property="og:title" content="Open it on your iPhone">
+<meta property="og:description" content="MealPause Plus Lifetime. From Darko.">
+<meta property="og:image" content="https://nesvrta.com/mealpause/gift/lifetime-final-preview.png">
+<!-- First, and before anything is drawn: with script, the text below stays hidden until the check has failed. -->
+<script src="start.js"></script>
+<link rel="icon" type="image/png" sizes="180x180" href="../icon-180.png">
+<link rel="stylesheet" href="gift.css">
+<link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<!-- A link that does not pass the check, a link with no code, or a browser that runs no script. This is what the page holds before any script runs. A browser that runs script shows it only after the check has failed. -->
+<main class="gift">
+  <!-- The envelope's top. It is the same in every state, and it is all the page shows while the link is being checked. -->
+  <div class="flap"></div>
+  <div class="gift-column">
+    <header>
+      <div class="wordmark" role="img" aria-label="MealPause"><span class="wordmark-text">Meal<span class="wordmark-pause">Pause</span></span></div>
+      <div class="seal"><img src="../icon.png" width="56" height="56" alt="MealPause app icon"></div>
+    </header>
+    <h1 class="failed-heading">This page couldn’t open a gift from this link.</h1>
+    <p class="failed-text">Open the link again on your iPhone, from the message or the card it came with. If that doesn’t help, ask the person it came from.</p>
+    <footer class="small-print is-failed">
+      <p>MealPause is made by Nesvrta LLC. About MealPause: <a href="https://nesvrta.com/mealpause/">https://nesvrta.com/mealpause/</a>. Privacy Policy: <a href="https://nesvrta.com/mealpause/privacy.html">https://nesvrta.com/mealpause/privacy.html</a></p>
+      <p>Apple, iPhone and Apple Watch are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
