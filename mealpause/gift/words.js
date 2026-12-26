@@ -1,5 +1,5 @@
 // Made by scripts/gift/make-words.mjs (repository mealpause) from the writing team's sheet
-// MealPause-gift-page-words-v2.7.xlsx. Do not edit: change the sheet and make it again.
+// MealPause-gift-page-words-v2.8.xlsx. Do not edit: change the sheet and make it again.
 // {name} is the first name; [date] and the bracketed addresses are filled in by page.js.
 export const WORDS = {
   "steps": [
@@ -14,7 +14,7 @@ export const WORDS = {
     "If you already have a MealPause Plus subscription, this gift does not end it. Cancel it in your Apple Account settings, or it keeps renewing.",
     "If Plus does not show in the app, tap Restore purchases on the MealPause Plus screen.",
     "Fasting is not right for everyone. Who should not fast, and who should ask a doctor first, is on the MealPause page: [address of the landing page].",
-    "MealPause is made by Nesvrta LLC. Apple’s terms apply when you redeem the gift. Terms of Use: [address of the Terms]. Privacy Policy: https://nesvrta.com/mealpause/privacy.html",
+    "MealPause is made by Nesvrta LLC, Darko’s company. Apple’s terms apply when you redeem the gift. Terms of Use: [address of the Terms]. Privacy Policy: https://nesvrta.com/mealpause/privacy.html",
     "Apple, iPhone and Apple Watch are trademarks of Apple Inc. App Store is a service mark of Apple Inc."
   ],
   "greeting": {
